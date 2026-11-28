@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON PONG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" width="960" height="600"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="score-box left"><span class="label">P1</span><span id="score-1" class="value">0</span></div>
+      <div class="timer" id="countdown">3</div>
+      <div class="score-box right"><span class="label">P2</span><span id="score-2" class="value">0</span></div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <h1 class="title">NEON<span>PONG</span></h1>
+        <p class="subtitle">arcade</p>
+
+        <div class="menu-section">
+          <label class="field-label">Mode</label>
+          <div class="seg" id="mode-seg">
+            <button data-mode="single" class="seg-btn selected">1 Player</button>
+            <button data-mode="double" class="seg-btn">2 Players</button>
+          </div>
+        </div>
+
+        <div class="menu-section hidden" id="difficulty-section">
+          <label class="field-label">Difficulty</label>
+          <div class="seg" id="difficulty-seg">
+            <button data-diff="easy" class="seg-btn selected">Easy</button>
+            <button data-diff="normal" class="seg-btn">Normal</button>
+            <button data-diff="hard" class="seg-btn">Hard</button>
+          </div>
+        </div>
+
+        <button id="btn-start" class="btn primary">START GAME</button>
+
+        <div class="controls-help">
+          <h3>Controls</h3>
+          <ul>
+            <li><b>P1:</b> <span class="key">W</span> / <span class="key">S</span></li>
+            <li><b>P2:</b> <span class="key">&uarr;</span> / <span class="key">&darr;</span></li>
+            <li><b>Serve:</b> <span class="key">Space</span></li>
+            <li><b>Pause:</b> <span class="key">P</span> / <span class="key">Esc</span></li>
+            <li><b>Restart:</b> <span class="key">R</span></li>
+            <li><b>Mute:</b> <span class="key">M</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2 class="title small">PAUSED</h2>
+        <button id="btn-resume" class="btn primary">RESUME</button>
+        <button id="btn-restart-pause" class="btn">RESTART</button>
+        <button id="btn-quit-pause" class="btn">QUIT TO MENU</button>
+      </div>
+    </div>
+
+    <!-- Game Over overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2 class="title small" id="winner-title">WINNER</h2>
+        <p class="final-score" id="winner-score"></p>
+        <button id="btn-rematch" class="btn primary">REMATCH</button>
+        <button id="btn-changediff" class="btn">CHANGE DIFFICULTY</button>
+        <button id="btn-quit" class="btn">QUIT TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
